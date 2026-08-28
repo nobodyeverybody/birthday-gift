@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>专属惊喜</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        .container {
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 500px;
+            width: 100%;
+        }
+        .gift { font-size: 60px; margin-bottom: 20px; animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+        h1 { color: #fff; font-size: 26px; font-weight: 400; letter-spacing: 2px; }
+        .line { width: 60px; height: 2px; background: linear-gradient(90deg,transparent,#ffd700,transparent); margin: 15px auto; }
+        .sub { color: #a0a0c0; font-size: 14px; margin-bottom: 40px; line-height: 1.6; }
+        .box { display: flex; gap: 12px; justify-content: center; margin-bottom: 15px; flex-wrap: wrap; }
+        input {
+            padding: 14px 22px; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;
+            background: rgba(255,255,255,0.05); color: #fff; font-size: 16px; width: 220px; outline: none;
+        }
+        input:focus { border-color: #ffd700; box-shadow: 0 0 20px rgba(255,215,0,0.1); }
+        button {
+            padding: 14px 28px; background: linear-gradient(135deg,#ffd700,#ffaa00);
+            color: #1a1a2e; border: none; border-radius: 12px; font-size: 16px;
+            font-weight: 600; cursor: pointer; transition: all 0.3s;
+        }
+        button:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,215,0,0.3); }
+        .err { color: #ff6b6b; font-size: 13px; height: 20px; opacity: 0; transition: 0.3s; }
+        .err.show { opacity: 1; }
+        
+        .video-box { display: none; width: 100%; max-width: 420px; margin: 0 auto; animation: fadeIn 1s ease; }
+        @keyframes fadeIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+        .title {
+            margin-bottom: 25px; padding: 20px; background: rgba(255,255,255,0.05);
+            border-radius: 16px; border: 1px solid rgba(255,215,0,0.2);
+        }
+        .title span { color: #ff6b6b; font-size: 24px; animation: heart 1.5s infinite; display: inline-block; }
+        @keyframes heart { 0%,100%{transform:scale(1)} 25%{transform:scale(1.1)} 75%{transform:scale(1.1)} }
+        .title p { color: #ffd700; font-size: 20px; margin-top: 10px; font-weight: 500; }
+        video { width: 100%; border-radius: 20px; box-shadow: 0 25px 80px rgba(0,0,0,0.6); }
+        .foot { color: #666; font-size: 12px; margin-top: 25px; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+    <div class="container" id="login">
+        <div class="gift">🎁</div>
+        <h1>专属礼物</h1>
+        <div class="line"></div>
+        <p class="sub">这是一份只属于你的惊喜<br>输入密码，解锁心意</p>
+        <div class="box">
+            <input type="password" id="pwd" placeholder="输入密码" onkeypress="if(event.key==='Enter')check()">
+            <button onclick="check()">解锁</button>
+        </div>
+        <div class="err" id="err">密码不对哦，再想想～</div>
+    </div>
+    
+    <div class="video-box" id="video">
+        <div class="title">
+            <span>♥</span>
+            <p>祝我的小王宝贝 生日快乐</p>
+            <span>♥</span>
+        </div>
+        <video controls autoplay playsinline>
+            <!-- ========== 修改这里：填入你的视频地址 ========== -->
+            <source src="./video.mp4" type="video/mp4">
+            您的浏览器不支持视频播放
+        </video>
+        <p class="foot">此视频仅你可见 · 生日快乐</p>
+    </div>
+
+    <script>
+        function check() {
+            const pwd = document.getElementById('pwd').value;
+            const err = document.getElementById('err');
+            // ========== 修改这里：设置你的密码 ==========
+            if (pwd === '715520') {
+                document.getElementById('login').style.display = 'none';
+                document.getElementById('video').style.display = 'block';
+            } else {
+                err.classList.add('show');
+                setTimeout(() => err.classList.remove('show'), 3000);
+            }
+        }
+    </script>
+</body>
+</html>
